@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMS Bonus Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 380px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>EMS Bonus Calculator</h2>
+
+    <label>Player Name:</label>
+    <input type="text" id="playerName" placeholder="Enter player name">
+
+    <label>Location:</label>
+    <select id="location">
+      <option value="ph">🏥 Pillbox Hill Medical Center</option>
+      <option value="sh">🏥 Sandy Shores Medical Center</option>
+      <option value="calls">🚑 On Calls</option>
+    </select>
+
+    <label>Shift Type:</label>
+    <select id="shift">
+      <option value="day">☀️ Day Shift (07:00 - 21:00)</option>
+      <option value="night">🌃 Night Shift (21:00 - 02:00)</option>
+      <option value="late">🌉 Late Night Shift (02:00 - 07:00)</option>
+    </select>
+
+    <label>Hours Worked:</label>
+    <input type="number" id="hours" placeholder="Enter total hours" min="1">
+
+    <button onclick="calculateBonus()">Calculate Bonus</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculateBonus() {
+      const name = document.getElementById("playerName").value;
+      const location = document.getElementById("location").value;
+      const shift = document.getElementById("shift").value;
+      const hours = parseInt(document.getElementById("hours").value);
+
+      let bonus = 0;
+      let shiftName = "";
+
+      // Shift name
+      if (shift === "day") shiftName = "Day Shift ☀️";
+      if (shift === "night") shiftName = "Night Shift 🌃";
+      if (shift === "late") shiftName = "Late Night Shift 🌉";
+
+      if (location === "ph") {
+        if (shift === "day") {
+          if (hours >= 2) bonus = Math.floor(hours / 2) * 25000 + (hours % 2) * 10000;
+          else bonus = hours * 10000;
+        } else if (shift === "night") {
+          if (hours >= 2) bonus = Math.floor(hours / 2) * 35000 + (hours % 2) * 15000;
+          else bonus = hours * 15000;
+        } else if (shift === "late") {
+          if (hours >= 2) bonus = Math.floor(hours / 2) * 45000 + (hours % 2) * 20000;
+          else bonus = hours * 20000;
+        }
+      }
+
+      else if (location === "sh") {
+        if (shift === "day") {
+          if (hours >= 2) bonus = Math.floor(hours / 2) * 35000 + (hours % 2) * 15000;
+          else bonus = hours * 15000;
+        } else {
+          bonus = hours * 25000; // 21:00 - 07:00
+        }
+      }
+
+      else if (location === "calls") {
+        if (shift === "day") bonus = hours * 10000;
+        if (shift === "night") bonus = hours * 15000;
+        if (shift === "late") bonus = hours * 20000;
+      }
+
+      document.getElementById("result").innerText = 
+        `${name} – ${hours} Hours – ${shiftName} – Bonus: $${bonus.toLocaleString()}`;
+    }
+  </script>
+</body>
+</html>
